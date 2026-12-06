@@ -1,0 +1,53 @@
+<x-app>
+    <x-slot:title>{{ $title }}</x-slot:title>
+
+    <div class="container mt-4">
+
+        <div class="mb-3">
+            <h3>Data Subkategori</h3>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-pink">
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Subkategori</th>
+                            <th>Kode Subkategori</th>
+                            <th>Kategori</th>
+                            <th>Deskripsi</th>
+                            <th>Status</th>
+                            <th>Urutan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($subcategories as $subcategory)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $subcategory->nama_subkategori }}</td>
+                                <td>{{ $subcategory->kode_subkategori }}</td>
+                                <td>{{ $subcategory->category->nama_kategori ?? '-' }}</td>
+                                <td>{{ $subcategory->deskripsi }}</td>
+                                <td>{{ $subcategory->status }}</td>
+                                <td>{{ $subcategory->urutan }}</td>
+                                <td>{{ $subcategory->keterangan }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">
+                                    Belum ada data subkategori.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</x-app>
