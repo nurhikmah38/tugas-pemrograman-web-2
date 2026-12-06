@@ -43,4 +43,36 @@ class CategoryController extends Controller
 
         return redirect('/categories')->with('success', 'Kategori berhasil ditambahkan.');
     }
+
+    public function edit($id)
+    {
+        $category = Category::findOrFail($id);
+
+        return view('categories.edit', [
+            'title' => 'Edit Kategori',
+            'category' => $category
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $category = Category::findOrFail($id);
+
+        $validated = $request->validate([
+            'nama_kategori' => 'required',
+            'kode_kategori' => 'required|unique:categories,kode_kategori,' . $id,
+            'deskripsi' => 'required',
+            'status' => 'required',
+        ], [
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'kode_kategori.required' => 'Kode kategori wajib diisi.',
+            'kode_kategori.unique' => 'Kode kategori sudah digunakan.',
+            'deskripsi.required' => 'Deskripsi wajib diisi.',
+            'status.required' => 'Status wajib dipilih.',
+        ]);
+
+        $category->update($validated);
+
+        return redirect('/categories')->with('success', 'Kategori berhasil diperbarui.');
+    }
 }
