@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 
+
 Route::get('/', function () {
     return redirect('/dashboard');
 });
@@ -22,3 +23,5 @@ Route::delete('/dashboard/{id}', [DashboardController::class, 'destroy']);
 
 // Category
 Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/categories/create', [CategoryController::class, 'create']);
+Route::post('/categories', [CategoryController::class, 'store']);

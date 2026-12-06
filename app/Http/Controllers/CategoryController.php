@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -14,5 +15,32 @@ class CategoryController extends Controller
             'title' => 'Data Kategori',
             'categories' => $categories
         ]);
+    }
+
+    public function create()
+    {
+        return view('categories.create', [
+            'title' => 'Tambah Kategori'
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama_kategori' => 'required',
+            'kode_kategori' => 'required|unique:categories,kode_kategori',
+            'deskripsi' => 'required',
+            'status' => 'required',
+        ], [
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'kode_kategori.required' => 'Kode kategori wajib diisi.',
+            'kode_kategori.unique' => 'Kode kategori sudah digunakan.',
+            'deskripsi.required' => 'Deskripsi wajib diisi.',
+            'status.required' => 'Status wajib dipilih.',
+        ]);
+
+        Category::create($validated);
+
+        return redirect('/categories')->with('success', 'Kategori berhasil ditambahkan.');
     }
 }
