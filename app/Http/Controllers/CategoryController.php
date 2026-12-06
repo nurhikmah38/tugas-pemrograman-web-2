@@ -83,4 +83,13 @@ class CategoryController extends Controller
 
         return redirect('/categories')->with('success', 'Kategori berhasil dihapus.');
     }
+    public function show($id)
+    {
+        $category = Category::findOrFail($id);
+
+        return view('categories.show', [
+            'title' => 'Detail Kategori',
+            'category' => $category
+        ]);
+    }
 }

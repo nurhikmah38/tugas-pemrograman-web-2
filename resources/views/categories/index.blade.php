@@ -37,12 +37,19 @@
                                 <td>{{ $category->deskripsi }}</td>
                                 <td>{{ $category->status }}</td>
 
-                                <td>
-    <div class="d-flex align-items-center gap-2">
-        <a href="/categories/{{ $category->id }}/edit"
-            class="btn btn-warning btn-sm">
-            Edit
-        </a>
+     
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+
+                            <a href="/categories/{{ $category->id }}"
+                             class="btn btn-info btn-sm text-white">
+                             Detail
+                            </a>
+
+                            <a href="/categories/{{ $category->id }}/edit"
+                             class="btn btn-warning btn-sm">
+                             Edit
+                            </a>
 
         <form action="/categories/{{ $category->id }}"
             method="POST" class="m-0">
@@ -54,8 +61,10 @@
                 Hapus
             </button>
         </form>
+
     </div>
 </td>
+
                             </tr>
                         @empty
                             <tr>
