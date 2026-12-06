@@ -66,4 +66,50 @@ class SubcategoryController extends Controller
 
         return redirect('/subcategories')->with('success', 'Subkategori berhasil ditambahkan.');
     }
+
+    public function edit($id)
+    {
+        $subcategory = Subcategory::findOrFail($id);
+
+        $categories = Category::all()
+            ->unique('nama_kategori')
+            ->values();
+
+        return view('subcategories.edit', [
+            'title' => 'Edit Subkategori',
+            'subcategory' => $subcategory,
+            'categories' => $categories
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $subcategory = Subcategory::findOrFail($id);
+
+        $validated = $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'nama_subkategori' => 'required',
+            'kode_subkategori' => 'required|unique:subcategories,kode_subkategori,' . $id,
+            'deskripsi' => 'required',
+            'status' => 'required',
+            'urutan' => 'required|integer|min:1',
+            'keterangan' => 'required',
+        ], [
+            'category_id.required' => 'Kategori wajib dipilih.',
+            'category_id.exists' => 'Kategori tidak valid.',
+            'nama_subkategori.required' => 'Nama subkategori wajib diisi.',
+            'kode_subkategori.required' => 'Kode subkategori wajib diisi.',
+            'kode_subkategori.unique' => 'Kode subkategori sudah digunakan.',
+            'deskripsi.required' => 'Deskripsi wajib diisi.',
+            'status.required' => 'Status wajib dipilih.',
+            'urutan.required' => 'Urutan wajib diisi.',
+            'urutan.integer' => 'Urutan harus berupa angka.',
+            'urutan.min' => 'Urutan minimal 1.',
+            'keterangan.required' => 'Keterangan wajib diisi.',
+        ]);
+
+        $subcategory->update($validated);
+
+        return redirect('/subcategories')->with('success', 'Subkategori berhasil diperbarui.');
+    }
 }

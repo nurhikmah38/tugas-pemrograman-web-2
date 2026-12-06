@@ -2,19 +2,16 @@
     <x-slot:title>{{ $title }}</x-slot:title>
 
     <div class="container mt-4">
-
         <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Data Subkategori</h3>
-
-    <a href="/subcategories/create" class="btn text-white"
-        style="background-color: #e88aaa;">
-        + Tambah Subkategori
-    </a>
-</div>
+            <h3>Data Subkategori</h3>
+            <a href="/subcategories/create" class="btn text-white"
+                style="background-color: #e88aaa;">
+                + Tambah Subkategori
+            </a>
+        </div>
 
         <div class="card shadow-sm">
             <div class="card-body">
-
                 <table class="table table-bordered table-striped">
                     <thead class="table-pink">
                         <tr>
@@ -26,6 +23,7 @@
                             <th>Status</th>
                             <th>Urutan</th>
                             <th>Keterangan</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
 
@@ -40,19 +38,23 @@
                                 <td>{{ $subcategory->status }}</td>
                                 <td>{{ $subcategory->urutan }}</td>
                                 <td>{{ $subcategory->keterangan }}</td>
+                                <td>
+                                    <a href="/subcategories/{{ $subcategory->id }}/edit"
+                                        class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center">
+                                <td colspan="9" class="text-center">
                                     Belum ada data subkategori.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
-
             </div>
         </div>
-
     </div>
 </x-app>
