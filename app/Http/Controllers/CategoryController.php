@@ -75,4 +75,12 @@ class CategoryController extends Controller
 
         return redirect('/categories')->with('success', 'Kategori berhasil diperbarui.');
     }
+    public function destroy($id)
+    {
+        $category = Category::findOrFail($id);
+
+        $category->delete();
+
+        return redirect('/categories')->with('success', 'Kategori berhasil dihapus.');
+    }
 }

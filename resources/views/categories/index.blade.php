@@ -1,16 +1,17 @@
+
 <x-app>
     <x-slot:title>{{ $title }}</x-slot:title>
 
     <div class="container mt-4">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Data Kategori</h3>
+            <h3>Data Kategori</h3>
 
-    <a href="/categories/create" class="btn text-white"
-        style="background-color: #e88aaa;">
-        + Tambah Kategori
-    </a>
-</div>
+            <a href="/categories/create" class="btn text-white"
+                style="background-color: #e88aaa;">
+                + Tambah Kategori
+            </a>
+        </div>
 
         <div class="card shadow-sm">
             <div class="card-body">
@@ -35,10 +36,26 @@
                                 <td>{{ $category->kode_kategori }}</td>
                                 <td>{{ $category->deskripsi }}</td>
                                 <td>{{ $category->status }}</td>
-                                <td> <a href="/categories/{{ $category->id }}/edit"class="btn btn-warning btn-sm">
-                                    Edit
-                                </a>
-                            </td>
+
+                                <td>
+    <div class="d-flex align-items-center gap-2">
+        <a href="/categories/{{ $category->id }}/edit"
+            class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <form action="/categories/{{ $category->id }}"
+            method="POST" class="m-0">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="btn btn-danger btn-sm"
+                onclick="return confirm('Apakah kamu yakin ingin menghapus kategori ini?')">
+                Hapus
+            </button>
+        </form>
+    </div>
+</td>
                             </tr>
                         @empty
                             <tr>
