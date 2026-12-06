@@ -33,3 +33,5 @@ Route::get('/categories/{id}', [CategoryController::class, 'show']);
 
 // Subcategory
 Route::get('/subcategories', [SubcategoryController::class, 'index']);
+Route::get('/subcategories/create', [SubcategoryController::class, 'create']);
+Route::post('/subcategories', [SubcategoryController::class, 'store']);
