@@ -112,4 +112,13 @@ class SubcategoryController extends Controller
 
         return redirect('/subcategories')->with('success', 'Subkategori berhasil diperbarui.');
     }
+
+    public function destroy($id)
+    {
+        $subcategory = Subcategory::findOrFail($id);
+
+        $subcategory->delete();
+
+        return redirect('/subcategories')->with('success', 'Subkategori berhasil dihapus.');
+    }
 }

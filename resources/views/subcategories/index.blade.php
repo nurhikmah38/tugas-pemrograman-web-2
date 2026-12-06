@@ -10,6 +10,15 @@
             </a>
         </div>
 
+
+@if (session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
+
+
         <div class="card shadow-sm">
             <div class="card-body">
                 <table class="table table-bordered table-striped">
@@ -39,11 +48,26 @@
                                 <td>{{ $subcategory->urutan }}</td>
                                 <td>{{ $subcategory->keterangan }}</td>
                                 <td>
-                                    <a href="/subcategories/{{ $subcategory->id }}/edit"
-                                        class="btn btn-warning btn-sm">
-                                        Edit
-                                    </a>
-                                </td>
+                                    
+<td>
+    <div class="d-flex gap-2">
+        <a href="/subcategories/{{ $subcategory->id }}/edit"
+            class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <form action="/subcategories/{{ $subcategory->id }}" method="POST"
+            onsubmit="return confirm('Yakin ingin menghapus subkategori ini?')">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="btn btn-danger btn-sm">
+                Hapus
+            </button>
+        </form>
+    </div>
+</td>
+
                             </tr>
                         @empty
                             <tr>
