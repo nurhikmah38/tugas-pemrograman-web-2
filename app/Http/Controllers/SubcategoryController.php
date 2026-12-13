@@ -121,4 +121,14 @@ class SubcategoryController extends Controller
 
         return redirect('/subcategories')->with('success', 'Subkategori berhasil dihapus.');
     }
+
+    public function show($id)
+    {
+        $subcategory = Subcategory::with('category')->findOrFail($id);
+
+        return view('subcategories.show', [
+            'title' => 'Detail Subkategori',
+            'subcategory' => $subcategory
+        ]);
+    }
 }

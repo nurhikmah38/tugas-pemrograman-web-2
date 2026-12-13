@@ -38,3 +38,4 @@ Route::post('/subcategories', [SubcategoryController::class, 'store']);
 Route::get('/subcategories/{id}/edit', [SubcategoryController::class, 'edit']);
 Route::put('/subcategories/{id}', [SubcategoryController::class, 'update']);
 Route::delete('/subcategories/{id}', [SubcategoryController::class, 'destroy']);
+Route::get('/subcategories/{id}', [SubcategoryController::class, 'show']);
