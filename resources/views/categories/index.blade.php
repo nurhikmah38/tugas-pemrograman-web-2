@@ -1,4 +1,3 @@
-
 <x-app>
     <x-slot:title>{{ $title }}</x-slot:title>
 
@@ -25,7 +24,7 @@
         <div class="card shadow-sm">
             <div class="card-body">
 
-                <table class="table table-bordered table-striped">
+                <table class="table table-bordered table-striped data-table">
                     <thead class="table-pink">
                         <tr>
                             <th>No</th>

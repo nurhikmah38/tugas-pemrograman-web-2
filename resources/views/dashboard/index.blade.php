@@ -14,8 +14,7 @@
         </a>
 
         <div class="table-responsive">
-            <table class="table table-bordered table-hover text-center">
-
+            <table class="table table-bordered table-hover text-center data-table">
                 <thead class="table-pink">
                     <tr>
                         <th>No</th>
